@@ -1,0 +1,137 @@
+body {
+  background: #111;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-family: sans-serif;
+}
+
+.button-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.glow-btn {
+  padding: 15px 40px;
+  font-size: 18px;
+  border: none;
+  cursor: pointer;
+  color: white;
+  background: transparent;
+  transition: all 0.3s ease;
+  border-radius: 8px;
+}
+
+/* Glow One - Neon Blue */
+.glow-btn.one {
+  border: 2px solid #0ff;
+  box-shadow: 0 0 10px #0ff;
+}
+.glow-btn.one:hover {
+  background: #0ff;
+  color: #111;
+  box-shadow: 0 0 20px #0ff, 0 0 40px #0ff;
+}
+
+/* Glow Two - Gradient Pulse */
+.glow-btn.two {
+  background: linear-gradient(45deg, #ff0057, #ff7d00);
+  background-size: 200% 200%;
+  animation: pulse 3s infinite;
+}
+.glow-btn.two:hover {
+  box-shadow: 0 0 25px #ff0057, 0 0 50px #ff7d00;
+}
+
+@keyframes pulse {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Glow Three - Inner Glow */
+.glow-btn.three {
+  background-color: #333;
+  box-shadow: inset 0 0 10px #0f0;
+  color: #0f0;
+}
+.glow-btn.three:hover {
+  background-color: #0f0;
+  color: #111;
+  box-shadow: 0 0 20px #0f0, inset 0 0 20px #0f0;
+}
+
+/* Glow Four - Rainbow Edge */
+.glow-btn.four {
+  position: relative;
+  z-index: 0;
+  overflow: hidden;
+}
+.glow-btn.four::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(from 0deg, red, orange, yellow, lime, cyan, blue, magenta, red);
+  animation: rotate 4s linear infinite;
+  z-index: -1;
+}
+.glow-btn.four:hover {
+  color: black;
+  background: white;
+}
+@keyframes rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Glow Five - Flicker */
+.glow-btn.five {
+  border: 2px solid #f0f;
+  color: #f0f;
+  animation: flicker 2s infinite;
+}
+.glow-btn.five:hover {
+  background: #f0f;
+  color: #000;
+  box-shadow: 0 0 20px #f0f;
+}
+
+@keyframes flicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+    box-shadow: 0 0 8px #f0f, 0 0 16px #f0f;
+  }
+  20%, 24%, 55% {
+    box-shadow: none;
+  }
+}
+
+/* Glow Six - Slide Light */
+.glow-btn.six {
+  position: relative;
+  overflow: hidden;
+  background: #222;
+  color: white;
+  border: 2px solid #0ff;
+}
+.glow-btn.six::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(0,255,255,0.6), transparent);
+  transition: left 0.5s;
+}
+.glow-btn.six:hover::after {
+  left: 100%;
+}
+.glow-btn.six:hover {
+  box-shadow: 0 0 20px #0ff;
+  color: #0ff;
+}
